@@ -6,8 +6,10 @@ export function getVersion(): string {
 
 export function getVersionObject(): Version {
     const now = new Date();
+    let month = (now.getMonth() + 1).toString();
+    month = month.length < 2 ? `0${month}` : month;
     return {
         year: now.getFullYear().toString(),
-        month: (now.getMonth() + 1).toString(),
+        month,
     }
 }
