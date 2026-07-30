@@ -29,7 +29,7 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED=1
 
-ENV NEXT_PUBLIC_BASE_PATH="/informer"
+ENV NEXT_PUBLIC_BASE_PATH=""
 
 RUN \
     if [ -f yarn.lock ]; then yarn run build; \

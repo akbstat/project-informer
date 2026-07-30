@@ -137,7 +137,7 @@ export class ProjectSyncer {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${this.jwt}`,
             },
-            body: `{"supplierInfo":false,"statusInfo":false,"bs_sp_Info":true,"project_cols":[{"id":"projectId","name":"项目编号"},{"id":"project_statues","name":"项目状态"},{"id":"is_sp_owned","name":"编程是否自营"}],"dm_nodes_cols":[],"bs_nodes_cols":[],"sp_nodes_cols":[{"id":"desc","name":"统计编程项目状态描述"},{"id":"fill_at","name":"统计编程创建日期"},{"id":"created_by","name":"统计编程创建人"}],"member_cols":[{"id":"统计编程","name":"统计编程"},{"id":"统计编程(非盲)","name":"统计编程(非盲)"}]}`,
+            body: `{"supplierInfo":false,"statusInfo":false,"bs_sp_Info":true,"project_cols":[{"id":"projectId","name":"项目编号"},{"id":"project_statues","name":"项目状态"},{"id":"is_sp_owned","name":"编程是否自营"}],"dm_nodes_cols":[],"bs_nodes_cols":[],"sp_nodes_cols":[{"id":"desc","name":"统计编程项目状态描述"},{"id":"fill_at","name":"统计编程创建日期"},{"id":"created_by","name":"统计编程创建人"}],"member_cols":[{"id":"统计编程Leader","name":"统计编程Leader"},{"id":"统计编程Leader(非盲)","name":"统计编程Leader(非盲)"}]}`,
         });
         const blob = await response.blob();
         const arrayBuffer = await blob.arrayBuffer();
