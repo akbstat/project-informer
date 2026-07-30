@@ -10,8 +10,13 @@ export async function POST(request: NextRequest) {
     const jwt = await authenticate(param.auth);
     const repo = await getRepositoryInstance();
     const syncer = new ProjectSyncer({ jwt, repo, version: param.version });
-    await syncer.run();
-    return NextResponse.json({ message: "Data sync initiated." });
+    try {
+        await syncer.run();
+        return NextResponse.json({ message: "Data sync initiated." });
+    } catch (error) {
+        console.error(`${error}`);
+        return NextResponse.json({ message: `${error}` }, { status: 400 });
+    }
 }
 
 

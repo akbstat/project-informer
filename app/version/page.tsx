@@ -4,7 +4,7 @@ import { apiFetch } from "@/helper/fetch";
 import { getVersionObject } from "@/helper/version";
 import { AuthParam } from "@/object/auth";
 import { Version } from "@/object/version";
-import { Box, Button, CircularProgress, MenuItem, Select, SelectChangeEvent, Stack, TextField, Typography } from "@mui/material";
+import { Alert, Box, Button, CircularProgress, MenuItem, Select, SelectChangeEvent, Stack, TextField, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
 import React from "react";
 
@@ -22,6 +22,8 @@ export default function CreateVersion() {
     const [version, setVersion] = React.useState<Version>(getVersionObject());
     const [auth, setAuth] = React.useState<AuthParam>({ email: "", password: "" });
     const [loading, setLoading] = React.useState<boolean>(false);
+    const [syncFailed, setSyncFailed] = React.useState<boolean>(false);
+    const [errorMessage, setErrorMessage] = React.useState<string>("Failed Message");
     const yearRange = (() => {
         const middle = parseInt(version.year);
         const years = [];
@@ -46,7 +48,7 @@ export default function CreateVersion() {
     ;
     const sumbit = async () => {
         setLoading(true);
-        await apiFetch('/api/sync', {
+        const response = await apiFetch('/api/sync', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -57,7 +59,13 @@ export default function CreateVersion() {
             }),
         });
         setLoading(false);
-        window.location.reload();
+        if (response.status >= 400) {
+            const res: { message: string } = await response.json();
+            setErrorMessage(`Error: ${res.message}`);
+            setSyncFailed(true);
+        } else {
+            window.location.reload();
+        }
     }
     return loading ? (
         <Box sx={{ textAlign: 'center', minWidth: '500px' }}>
@@ -66,6 +74,12 @@ export default function CreateVersion() {
         </Box>
     ) : (
         <Box sx={{ padding: "10vh" }}>
+            {syncFailed ? <Alert severity="error" onClose={() => {
+                setSyncFailed(false);
+                setErrorMessage('');
+            }}>
+                {errorMessage}
+            </Alert> : null}
             <Stack spacing={3} >
                 <Typography color="primary.main" className="col-span-15" variant="h5" gutterBottom >
                     Synchronize Records from Active
